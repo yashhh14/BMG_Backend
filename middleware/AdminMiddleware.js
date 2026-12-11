@@ -2,7 +2,15 @@ const jwt = require("jsonwebtoken");
 const Admin = require("../models/AdminModel");
 const adminMiddleware = async (req, res, next) => {
     try {
-        const token = req.cookies.adminToken;
+        console.log("Admin authentication check");
+        console.log("Origin:", req.headers.origin);
+        console.log("Cookie received:", !!req.cookies);
+        console.log(
+            "Admin token received:",
+            !!req.cookies?.adminToken
+        );
+
+        const token = req.cookies?.adminToken;
         if (!token) {
             return res.status(401).json({
                 message: "Admin authentication required"
