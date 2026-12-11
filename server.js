@@ -5,6 +5,8 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./DB/connectdb");
+app.use(express.json());
+app.use(cookieParser());
 connectDB();
 const User = require("./models/User");
 const authMiddleware = require("./middleware/authMiddleware");
@@ -22,8 +24,6 @@ connectRedis();
 const app = express();
 const PORT = process.env.PORT;
 
-app.use(express.json());
-app.use(cookieParser());
 app.set("trust proxy", 1);
 app.use(cors({
     origin: ["https://book-my-journeyv1.netlify.app",'http://localhost:5173'],
