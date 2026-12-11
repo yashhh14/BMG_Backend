@@ -5,8 +5,6 @@ const adminMiddleware = async (req, res, next) => {
         const token = req.cookies?.adminToken;
 
         if (!token) {
-            console.log("ADMIN AUTH FAILED: adminToken missing");
-
             return res.status(401).json({
                 success: false,
                 message: "Admin authentication required"
@@ -18,13 +16,7 @@ const adminMiddleware = async (req, res, next) => {
                 token,
                 process.env.JWT_SECRET
             );
-
-            console.log("ADMIN JWT VALID:", decoded.adminId);
-
-            // Continue with your existing admin lookup
         } catch (error) {
-            console.log("ADMIN JWT ERROR:", error.message);
-
             return res.status(401).json({
                 success: false,
                 message: "Invalid or expired admin token"
