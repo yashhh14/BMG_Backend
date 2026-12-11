@@ -5,8 +5,7 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./DB/connectdb");
-app.use(express.json());
-app.use(cookieParser());
+const app = express();
 connectDB();
 const User = require("./models/User");
 const authMiddleware = require("./middleware/authMiddleware");
@@ -21,8 +20,9 @@ const adminRoutes = require("./controllers/AdminLoginController.js");
 const { connectRedis } = require("./DB/redis.js");
 
 connectRedis();
-const app = express();
 const PORT = process.env.PORT;
+app.use(express.json());
+app.use(cookieParser());
 
 app.set("trust proxy", 1);
 app.use(cors({
