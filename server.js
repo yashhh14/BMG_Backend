@@ -61,7 +61,7 @@ app.use("/", route5);
 app.post("/api/logout", (req, res) => {
     res.clearCookie("token", {
         httpOnly: true,
-        secure: false,
+        secure: true,
         sameSite: "lax"
     });
     res.json({

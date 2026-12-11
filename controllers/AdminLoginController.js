@@ -65,7 +65,7 @@ admin.post("/api/admin/login", async (req, res) => {
 admin.post("/api/admin/logout", (req, res) => {
     res.clearCookie("adminToken", {
         httpOnly: true,
-        secure: false,
+        secure: true,
         sameSite: "lax"
     });
     res.json({
