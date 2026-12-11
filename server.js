@@ -24,6 +24,7 @@ const PORT = process.env.PORT;
 
 app.use(express.json());
 app.use(cookieParser());
+app.set("trust proxy", 1);
 app.use(cors({
     origin: ["https://book-my-journeyv1.netlify.app",'http://localhost:5173'],
     methods: ["GET","POST","PUT","PATCH","DELETE"],
