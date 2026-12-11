@@ -44,6 +44,7 @@ admin.post("/api/admin/login", async (req, res) => {
         res.cookie("adminToken", token, {
             httpOnly: true,
             secure: true,
+            path: "/",
             sameSite: "none",
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
