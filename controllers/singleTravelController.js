@@ -165,7 +165,8 @@ route.post("/api/bookings", authMiddleware, async (req, res) => {
                 message: "User ID missing from authentication token"
             });
         }
-        const { service, serviceId, passengers, selectedClass, selectedBusType, selectedRoom, farePerPassenger, totalFare } = req.body;
+        const { service, serviceId, passengers, selectedClass, selectedBusType, selectedRoom, farePerPassenger, totalFare,
+            travelDate, fromStation, toStation, distanceKm, checkInDate, checkOutDate } = req.body;
         const bookingMap = {
             train: "trains",
             flight: "flights",
@@ -180,10 +181,50 @@ route.post("/api/bookings", authMiddleware, async (req, res) => {
                 message: "Invalid booking service"
             });
         }
+        const parseDate = (value) => {
+            if (!value) return undefined;
+            const d = new Date(value);
+            return isNaN(d.getTime()) ? null : d;
+        };
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const journeyDate = parseDate(travelDate);
+        const checkIn = parseDate(checkInDate);
+        const checkOut = parseDate(checkOutDate);
+        if (journeyDate === null || checkIn === null || checkOut === null) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid date provided"
+            });
+        }
+        if (["train", "flight", "bus"].includes(service) && !journeyDate) {
+            return res.status(400).json({
+                success: false,
+                message: "Travel date is required"
+            });
+        }
+        if (journeyDate && journeyDate < today) {
+            return res.status(400).json({
+                success: false,
+                message: "Travel date cannot be in the past"
+            });
+        }
+        if (checkIn && checkOut && checkOut <= checkIn) {
+            return res.status(400).json({
+                success: false,
+                message: "Check-out must be after check-in"
+            });
+        }
         const bookingId = `BMJ-${Date.now()}`;
         const newBooking = {
             bookingId,
             serviceId,
+            journeyDate,
+            fromStation: fromStation || "",
+            toStation: toStation || "",
+            distanceKm: Number(distanceKm) || 0,
+            checkInDate: checkIn,
+            checkOutDate: checkOut,
             passengers: Number(passengers) || 1,
             selectedClass: selectedClass || "",
             selectedBusType: selectedBusType || "",

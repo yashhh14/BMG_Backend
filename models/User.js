@@ -13,6 +13,24 @@ const bookingSchema = new mongoose.Schema(
         journeyDate: {
             type: Date
         },
+        fromStation: {
+            type: String,
+            default: ""
+        },
+        toStation: {
+            type: String,
+            default: ""
+        },
+        distanceKm: {
+            type: Number,
+            default: 0
+        },
+        checkInDate: {
+            type: Date
+        },
+        checkOutDate: {
+            type: Date
+        },
         passengers: {
             type: Number,
             default: 1
