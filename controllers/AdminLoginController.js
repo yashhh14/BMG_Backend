@@ -66,7 +66,7 @@ admin.post("/api/admin/logout", (req, res) => {
     res.clearCookie("adminToken", {
         httpOnly: true,
         secure: true,
-        sameSite: "lax"
+        sameSite: "none"
     });
     res.json({
         message: "Admin logged out successfully"
